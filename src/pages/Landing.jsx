@@ -80,9 +80,9 @@ const Landing = () => {
                 alt="SukhSangeet"
                 width="36"
                 height="36"
-                fetchPriority="high"
                 className="h-8 w-8 sm:h-9 sm:w-9 object-contain rounded-lg shadow-sm shrink-0"
                 loading="eager"
+                decoding="async"
               />
               <span className="font-mono text-xs sm:text-xs font-semibold uppercase tracking-wider text-[#171717] truncate">
                 SukhSangeet

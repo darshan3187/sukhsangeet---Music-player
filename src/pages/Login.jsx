@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
-import { SignIn } from '@clerk/clerk-react';
 import { useAuth } from '../context/AuthContext';
+
+const ClerkSignIn = lazy(() => import('@clerk/clerk-react').then(mod => ({ default: mod.SignIn })));
 
 const rawClerkKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
 const hasClerkKey = Boolean(
@@ -65,15 +66,17 @@ const Login = () => {
 
       <div className="w-full max-w-[400px] relative z-10 flex flex-col items-center">
         {hasClerkKey ? (
-          <SignIn
-            routing="path"
-            path="/login"
-            signUpUrl="/register"
-            fallbackRedirectUrl="/find-music"
-            forceRedirectUrl="/find-music"
-            signInFallbackRedirectUrl="/find-music"
-            signInForceRedirectUrl="/find-music"
-          />
+          <Suspense fallback={<div className="h-80 w-full flex items-center justify-center"><div className="h-7 w-7 animate-spin rounded-full border-2 border-[#171717] border-t-transparent"></div></div>}>
+            <ClerkSignIn
+              routing="path"
+              path="/login"
+              signUpUrl="/register"
+              fallbackRedirectUrl="/find-music"
+              forceRedirectUrl="/find-music"
+              signInFallbackRedirectUrl="/find-music"
+              signInForceRedirectUrl="/find-music"
+            />
+          </Suspense>
         ) : (
           <div className="w-full rounded-xl border border-[#ebebeb] bg-white p-8 shadow-level-4">
             <div className="text-center mb-6">

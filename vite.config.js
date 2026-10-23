@@ -16,10 +16,23 @@ export default defineConfig({
     esbuild: {
       drop: ['console', 'debugger']
     },
+    modulePreload: {
+      resolveDependencies(filename, deps) {
+        return deps.filter((dep) => {
+          return (
+            !dep.includes('clerk') &&
+            !dep.includes('player') &&
+            !dep.includes('dnd') &&
+            !dep.includes('axios') &&
+            !dep.includes('gsap')
+          );
+        });
+      }
+    },
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/') || id.includes('node_modules/react-router-dom/') || id.includes('node_modules/react-helmet-async/')) {
+          if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/') || id.includes('node_modules/react-router') || id.includes('node_modules/react-helmet-async/')) {
             return 'react-vendor'
           }
           if (id.includes('node_modules/@clerk/')) {

@@ -1,11 +1,13 @@
-const CACHE_NAME = 'sukh-sangeet-v2';
-const RUNTIME_CACHE = 'sukh-sangeet-runtime-v2';
-const PLAYLIST_CACHE = 'sukh-sangeet-playlists-v2';
+const CACHE_NAME = 'sukh-sangeet-v3';
+const RUNTIME_CACHE = 'sukh-sangeet-runtime-v3';
+const PLAYLIST_CACHE = 'sukh-sangeet-playlists-v3';
 
 const STATIC_ASSETS = [
   '/',
   '/index.html',
   '/logo-sukhsangeet.webp',
+  '/fonts/geist-latin.woff2',
+  '/fonts/geist-mono-latin.woff2',
   '/robots.txt',
   '/sitemap.xml'
 ];

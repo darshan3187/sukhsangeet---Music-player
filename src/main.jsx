@@ -6,20 +6,12 @@ import './index.css';
 import App from './App.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { HelmetProvider } from 'react-helmet-async';
-import { ClerkProvider } from '@clerk/clerk-react';
-
-const CLERK_PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
-const isValidClerkKey = Boolean(
-  CLERK_PUBLISHABLE_KEY &&
-  CLERK_PUBLISHABLE_KEY.startsWith('pk_') &&
-  !CLERK_PUBLISHABLE_KEY.includes('dummy')
-);
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js')
-      .then((registration) => {
-        console.log('Service Worker registered:', registration);
+      .then(() => {
+        // Registered
       })
       .catch((error) => {
         console.error('Service Worker registration failed:', error);
@@ -57,31 +49,15 @@ class ErrorBoundary extends Component {
   }
 }
 
-const renderAppContent = () => {
-  const innerApp = (
-    <BrowserRouter>
-      <AuthProvider>
-        <App />
-        <Analytics />
-      </AuthProvider>
-    </BrowserRouter>
-  );
-
-  if (isValidClerkKey) {
-    return (
-      <ClerkProvider publishableKey={CLERK_PUBLISHABLE_KEY}>
-        {innerApp}
-      </ClerkProvider>
-    );
-  }
-
-  return innerApp;
-};
-
 createRoot(document.getElementById('root')).render(
   <HelmetProvider>
     <ErrorBoundary>
-      {renderAppContent()}
+      <BrowserRouter>
+        <AuthProvider>
+          <App />
+          <Analytics />
+        </AuthProvider>
+      </BrowserRouter>
     </ErrorBoundary>
   </HelmetProvider>
 );

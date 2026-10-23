@@ -1,8 +1,7 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import ProtectedRoute from './components/ProtectedRoute';
 import Landing from './pages/Landing';
-import { PlayerProvider } from './context/PlayerContext';
 
 const Login = lazy(() => import('./pages/Login'));
 const Register = lazy(() => import('./pages/Register'));
@@ -11,13 +10,8 @@ const About = lazy(() => import('./pages/About'));
 const Terms = lazy(() => import('./pages/Terms'));
 const Contact = lazy(() => import('./pages/Contact'));
 const HowItWorks = lazy(() => import('./pages/HowItWorks'));
-const PlaylistWorkspace = lazy(() => import('./components/PlaylistWorkspace'));
+const PlayerAppShell = lazy(() => import('./components/PlayerAppShell'));
 const PWAInstallPrompt = lazy(() => import('./components/PWAInstallPrompt'));
-
-const BlogHome = lazy(() => import('./pages/blog/BlogHome'));
-const BlogPostPage = lazy(() => import('./pages/blog/BlogPostPage'));
-const CategoryPage = lazy(() => import('./pages/blog/CategoryPage'));
-const TagPage = lazy(() => import('./pages/blog/TagPage'));
 
 const PageLoader = () => (
   <div className="flex h-screen w-full items-center justify-center bg-[#fafafa]">
@@ -25,11 +19,36 @@ const PageLoader = () => (
   </div>
 );
 
-const PlayerAppShell = () => (
-  <PlayerProvider>
-    <PlaylistWorkspace />
-  </PlayerProvider>
-);
+// Only mount PWA prompt if beforeinstallprompt is emitted or on idle
+const DeferredPWAInstallPrompt = () => {
+  const [shouldRender, setShouldRender] = useState(false);
+
+  useEffect(() => {
+    const handlePrompt = () => setShouldRender(true);
+    window.addEventListener('beforeinstallprompt', handlePrompt, { once: true });
+
+    // Idle fallback after 6s for devices that support install check
+    let timerId;
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(() => setShouldRender(true), { timeout: 6000 });
+    } else {
+      timerId = setTimeout(() => setShouldRender(true), 6000);
+    }
+
+    return () => {
+      window.removeEventListener('beforeinstallprompt', handlePrompt);
+      if (timerId) clearTimeout(timerId);
+    };
+  }, []);
+
+  if (!shouldRender) return null;
+  return <PWAInstallPrompt />;
+};
+
+const BlogHome = lazy(() => import('./pages/blog/BlogHome'));
+const BlogPostPage = lazy(() => import('./pages/blog/BlogPostPage'));
+const CategoryPage = lazy(() => import('./pages/blog/CategoryPage'));
+const TagPage = lazy(() => import('./pages/blog/TagPage'));
 
 function App() {
   return (
@@ -60,7 +79,7 @@ function App() {
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-        <PWAInstallPrompt />
+        <DeferredPWAInstallPrompt />
       </Suspense>
     </>
   );

@@ -15,7 +15,7 @@ if (!fs.existsSync(distDir)) {
 }
 
 const rawHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
-const baseIndexHtml = rawHtml.replace(/<div id="root">[\s\S]*?<\/div>\s*<\/body>/i, '<div id="root"></div>\n</body>');
+const baseIndexHtml = rawHtml;
 
 // Shared Navigation Header for pre-rendered pages
 function renderHeader() {
@@ -23,7 +23,7 @@ function renderHeader() {
     <header class="sticky top-0 z-40 border-b border-[#ebebeb] bg-white/95 backdrop-blur-md">
       <div class="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a href="/" class="flex items-center gap-3 shrink-0" aria-label="Sukh Sangeet Home">
-          <img src="/logo-sukhsangeet.webp" alt="Sukh Sangeet" width="36" height="36" class="h-9 w-9 object-contain rounded-lg shadow-sm" />
+          <img src="/logo-sukhsangeet.webp" alt="Sukh Sangeet" width="36" height="36" class="h-9 w-9 object-contain rounded-lg shadow-sm" loading="eager" decoding="async" />
           <span class="font-mono text-xs font-semibold uppercase tracking-wider text-[#171717]">SukhSangeet</span>
         </a>
         <nav class="flex items-center gap-4 sm:gap-6 text-xs font-medium text-[#555555]">
@@ -46,7 +46,7 @@ function renderFooter() {
         <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           <div>
             <div class="flex items-center gap-2 mb-3">
-              <img src="/logo-sukhsangeet.webp" alt="SukhSangeet" width="28" height="28" class="h-7 w-7 rounded-md" />
+              <img src="/logo-sukhsangeet.webp" alt="SukhSangeet" width="28" height="28" class="h-7 w-7 rounded-md" loading="lazy" decoding="async" />
               <span class="font-mono text-xs font-bold uppercase tracking-wider text-[#171717]">SukhSangeet</span>
             </div>
             <p class="text-xs text-[#666666] leading-relaxed">
@@ -199,7 +199,7 @@ function generatePageHtml({ urlPath, title, description, h1, contentBody, breadc
   `;
 
   // Inject into <div id="root">
-  html = html.replace(/<div id="root">[\s\S]*?<\/div>\s*<\/body>/i, `<div id="root">\n${fullRootHtml}\n</div>\n</body>`);
+  html = html.replace('<div id="root"></div>', `<div id="root">\n${fullRootHtml}\n</div>`);
 
   return html;
 }
