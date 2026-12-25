@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Helmet } from 'react-helmet-async';
+import StudioCredit from '../components/StudioCredit';
 import {
   Music,
   ListMusic,
@@ -579,7 +580,10 @@ const Landing = () => {
         {/* Footer */}
         <footer className="border-t border-[#ebebeb] bg-[#fafafa] py-6 sm:py-8 font-mono text-[11px] sm:text-xs text-[#888888]">
           <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-4 px-3.5 sm:px-6 lg:px-8 sm:flex-row text-center sm:text-left">
-            <p>© 2026 Sukh Sangeet Inc. All rights reserved.</p>
+            <div className="flex flex-col items-center gap-1 sm:items-start">
+              <p>© 2026 Sukh Sangeet Inc. All rights reserved.</p>
+              <StudioCredit />
+            </div>
             <div className="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-2 text-[#4d4d4d]">
               <Link to="/blog" className="hover:text-[#171717] transition-colors font-semibold text-[#171717]">Content Hub & Articles</Link>
               <Link to="/how-it-works" className="hover:text-[#171717] transition-colors font-medium">How It Works</Link>

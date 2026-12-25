@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async';
+import StudioCredit from '../components/StudioCredit';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Music, Zap, Shield, Heart, Award, BookOpen, CheckCircle2, UserCheck, Code } from 'lucide-react';
 import { generateAboutPageSchema, generateBreadcrumbSchema } from '../utils/seoUtils';
@@ -234,7 +235,10 @@ const About = () => {
         {/* Footer */}
         <footer className="border-t border-[#ebebeb] bg-[#fafafa] py-8 font-mono text-xs text-[#888888] mt-12">
           <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 lg:px-8">
-            <p>© 2026 Sukh Sangeet Inc.</p>
+            <div className="flex flex-col items-center gap-1 sm:items-start text-center sm:text-left">
+              <p>© 2026 Sukh Sangeet Inc.</p>
+              <StudioCredit />
+            </div>
             <div className="flex items-center gap-4 text-[#4d4d4d]">
               <Link to="/blog" className="hover:text-[#171717] font-semibold text-[#171717]">Content Hub</Link>
               <Link to="/how-it-works" className="hover:text-[#171717]">How It Works</Link>

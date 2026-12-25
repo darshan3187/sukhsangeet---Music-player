@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import StudioCredit from '../StudioCredit';
 import { CATEGORIES, TAGS } from '../../data/blogData';
 import { Music, Globe, Shield, BookOpen, Heart } from 'lucide-react';
 
@@ -81,8 +82,11 @@ export default function BlogFooter() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-[#888888]">
-          <p>© 2026 Sukh Sangeet Inc. All rights reserved.</p>
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-[#888888] text-center sm:text-left">
+          <div className="flex flex-col items-center gap-1 sm:items-start">
+            <p>© 2026 Sukh Sangeet Inc. All rights reserved.</p>
+            <StudioCredit />
+          </div>
           <div className="flex items-center gap-4">
             <span>Built for Focus & Audio Exploration</span>
           </div>
